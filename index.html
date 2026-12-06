@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ECHELON'27 — National Level 36-Hour Hardware Hackathon</title>
+<meta name="description" content="ECHELON'27 is a national level 36-hour hardware hackathon — 15–17 March 2027 at Dr. Ambedkar Institute of Technology, Bengaluru. 100 teams shortlisted. Free to register." />
+<link rel="icon" href="assets/logo-original.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Rajdhani:wght@300;400;500;600;700&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<!-- Leave empty when the API is served from the same domain (default).
+     Set to the backend origin, e.g. https://echelon-api.onrender.com, only if
+     the frontend is deployed separately from the API. -->
+<meta name="api-base" content="" />
+</head>
+<body class="is-locked">
+
+<!-- ===================== INTRO / BOOT SEQUENCE ===================== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-grid" aria-hidden="true"></div>
+  <div class="intro-stage">
+    <div class="intro-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <img class="intro-logo" src="assets/logo-original.png" alt="" width="804" height="620" />
+
+    <div class="intro-titles">
+      <p class="intro-title">ECHELON<span>'27</span></p>
+      <p class="intro-sub">National Level Hardware Hackathon</p>
+    </div>
+
+    <div class="intro-charge" aria-hidden="true">
+      <span class="intro-charge-fill" id="introChargeFill"></span>
+    </div>
+    <p class="intro-status"><span id="introPct">0</span>% &nbsp;/&nbsp; <span id="introMsg">INITIALISING CORE</span></p>
+  </div>
+  <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+</div>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="ECHELON home">
+    <img class="brand-logo" src="assets/logo-original.png" alt="" width="38" height="30" />
+    <span class="brand-text">ECHELON<span class="accent">'27</span></span>
+  </a>
+
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#domains">Domains</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#prizes">Prizes</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <a class="btn btn-primary nav-cta" href="#register">Register</a>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-bg" id="heroBg" data-parallax="0.26" aria-hidden="true"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-scan" aria-hidden="true"></div>
+    <div class="scene-host hero-scene" id="heroScene" data-scene="hero" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow reveal">
+        <span class="pulse-dot"></span> National Level &middot; 36 Hours &middot; 15&ndash;17 March 2027
+      </p>
+
+      <div class="hero-logo reveal">
+        <img src="assets/logo-original.png" alt="ECHELON emblem" width="804" height="620" />
+      </div>
+
+      <h1 class="hero-title reveal">
+        <span class="glitch" data-text="ECHELON">ECHELON</span><span class="glitch glitch--hl" data-text="'27">'27</span>
+        <span class="sub-line">HARDWARE HACKATHON</span>
+      </h1>
+
+      <p class="hero-sub reveal">
+        36 hours to build the future. <b>The national level hardware innovation challenge</b> &mdash;
+        build, prototype, innovate with 100 shortlisted teams at Dr. Ambedkar Institute of Technology, Bengaluru.
+      </p>
+
+      <div class="countdown reveal" aria-label="Time until hacking begins">
+        <div class="cd-cell"><span class="cd-num" id="cdDays">00</span><span class="cd-label">Days</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Hours</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdMins">00</span><span class="cd-label">Minutes</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">Seconds</span></div>
+      </div>
+
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary btn-lg" href="#register">Register Free</a>
+        <a class="btn btn-ghost btn-lg" href="#domains">Explore Domains</a>
+      </div>
+
+      <div class="hero-meta reveal">
+        <span><i>&#9670;</i> Dr. Ambedkar Institute of Technology</span>
+        <span><i>&#9670;</i> 100 teams shortlisted</span>
+        <span><i>&#9670;</i> &#8377;1,00,000+ prize pool</span>
+      </div>
+
+      <p class="reg-badge reveal">Registrations open 28 January 2027</p>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="Scroll to about">
+      <span class="cue-line"></span>
+      <span class="cue-text">SCROLL</span>
+    </a>
+  </section>
+
+  <!-- ===================== TICKER ===================== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>36 HOURS NON-STOP</span><span class="sep">//</span>
+      <span>NATIONAL LEVEL</span><span class="sep">//</span>
+      <span>100 TEAMS OFFLINE</span><span class="sep">//</span>
+      <span>HARDWARE + SOFTWARE</span><span class="sep">//</span>
+      <span>&#8377;1,00,000 PRIZE POOL</span><span class="sep">//</span>
+      <span>36 HOURS NON-STOP</span><span class="sep">//</span>
+      <span>NATIONAL LEVEL</span><span class="sep">//</span>
+      <span>100 TEAMS OFFLINE</span><span class="sep">//</span>
+      <span>HARDWARE + SOFTWARE</span><span class="sep">//</span>
+      <span>&#8377;1,00,000 PRIZE POOL</span><span class="sep">//</span>
+    </div>
+  </div>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section about section--full" id="about">
+    <div class="section-bg about-bg" data-parallax="0.16" aria-hidden="true"></div>
+    <div class="hw-layer light" aria-hidden="true">
+      <svg class="pcb" viewBox="0 0 1200 900" preserveAspectRatio="none">
+        <g fill="none" stroke="rgba(0,200,255,0.16)" stroke-width="1">
+          <path d="M0 120 H180 L230 170 V420"/>
+          <path d="M1200 260 H1010 L960 310 V560"/>
+          <path d="M0 760 H220 L280 700 H520"/>
+          <path d="M1200 820 H1040 L980 760 V620"/>
+        </g>
+        <g fill="rgba(77,216,255,0.35)">
+          <circle cx="230" cy="420" r="3"/><circle cx="960" cy="560" r="3"/>
+          <circle cx="520" cy="700" r="3"/><circle cx="980" cy="620" r="3"/>
+        </g>
+      </svg>
+    </div>
+    <div class="scene-host" id="aboutScene" data-scene="about" aria-hidden="true"></div>
+
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <p class="kicker reveal"><span>01</span> About ECHELON</p>
+        <h2 class="section-title reveal">Hardware.<br />Innovation.<br /><span class="hl">Without limits.</span></h2>
+        <p class="lead reveal" style="margin-top:18px">
+          ECHELON is a national level 36-hour hardware innovation challenge where India&rsquo;s
+          brightest engineers, innovators and creators converge to transform bold ideas into
+          working prototypes.
+        </p>
+        <p class="body reveal">
+          From embedded systems and IoT to robotics and AI, participants build the next generation
+          of intelligent hardware while competing, collaborating and pushing the limits of
+          innovation. Teams of two to four register free; a hundred teams are shortlisted for the
+          offline hackathon on 15&ndash;17 March 2027, where each team gets a bench, power, a wired
+          network and a hardware kit, with mentors on the floor through the night.
+        </p>
+
+        <ul class="about-points" data-stagger>
+          <li><span class="tick">&#9670;</span> <span><b>Team size 2&ndash;4.</b> Cross-college teams allowed, all members must be enrolled students.</span></li>
+          <li><span class="tick">&#9670;</span> <span><b>Registrations are free.</b> Shortlisted teams are notified by email with their event details.</span></li>
+          <li><span class="tick">&#9670;</span> <span><b>100 teams, offline.</b> All six tracks judged in one venue over 36 hours.</span></li>
+          <li><span class="tick">&#9670;</span> <span><b>Build models.</b> Embedded systems, IoT, robotics, AI, VLSI and communication systems.</span></li>
+        </ul>
+      </div>
+
+      <div class="stats">
+        <div class="stat reveal" style="--d: 0ms">
+          <span class="stat-num" data-count="36">0</span>
+          <span class="stat-label">Hours non-stop</span>
+        </div>
+        <div class="stat reveal" style="--d: 90ms">
+          <span class="stat-num" data-count="100">0</span>
+          <span class="stat-label">Teams shortlisted</span>
+        </div>
+        <div class="stat reveal" style="--d: 180ms">
+          <span class="stat-num" data-count="6">0</span>
+          <span class="stat-label">Hacking domains</span>
+        </div>
+        <div class="stat reveal" style="--d: 270ms">
+          <span class="stat-num gold" data-count="1" data-prefix="&#8377;" data-suffix="L">0</span>
+          <span class="stat-label">Prize pool</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DOMAINS ===================== -->
+  <section class="section domains" id="domains">
+    <div class="domains-pin" id="domainsPin">
+      <div class="section-bg domains-bg" aria-hidden="true"></div>
+      <div class="scene-host" id="domainsScene" data-scene="domains" aria-hidden="true"></div>
+
+      <div class="wrap">
+      <div class="domains-head">
+        <div>
+          <p class="kicker reveal"><span>02</span> Domains</p>
+          <h2 class="section-title reveal">Choose your <span class="hl">battlefield.</span></h2>
+        </div>
+        <p class="section-sub reveal">
+          Six cutting-edge hardware domains. Every card opens its own dedicated page with the
+          focus areas, toolkit and vision for that track.
+        </p>
+      </div>
+
+      </div>
+
+      <div class="domains-viewport" id="domainsViewport">
+        <div class="domain-track" id="domainTrack">
+        <a class="domain-card" href="/domains/communication">
+          <img src="assets/domains/communication.jpg" alt="" loading="lazy" width="1200" height="800" />
+          <span class="domain-index">01</span>
+          <span class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 20V9m5 11V5m5 15v-8m5 8V7"/><circle cx="4" cy="9" r="1.6"/><circle cx="9" cy="5" r="1.6"/><circle cx="14" cy="12" r="1.6"/><circle cx="19" cy="7" r="1.6"/></svg></span>
+          <div class="domain-body">
+            <h3>Communication Technologies</h3>
+            <p>Wireless, optical, satellite and RF systems that connect people, devices and critical infrastructure.</p>
+            <span class="domain-link">Enter domain <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a class="domain-card" href="/domains/vlsi">
+          <img src="assets/domains/vlsi.jpg" alt="" loading="lazy" width="1200" height="800" />
+          <span class="domain-index">02</span>
+          <span class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+          <div class="domain-body">
+            <h3>VLSI &amp; Hardware Systems</h3>
+            <p>Semiconductor technology, IC design, FPGA systems, PCB layout and intelligent electronic systems.</p>
+            <span class="domain-link">Enter domain <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a class="domain-card" href="/domains/defence">
+          <img src="assets/domains/defence.jpg" alt="" loading="lazy" width="1200" height="800" />
+          <span class="domain-index">03</span>
+          <span class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div class="domain-body">
+            <h3>Defence &amp; Aerospace</h3>
+            <p>Autonomous platforms, defence electronics, surveillance, secure comms and aerospace systems.</p>
+            <span class="domain-link">Enter domain <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a class="domain-card" href="/domains/ai">
+          <img src="assets/domains/ai.jpg" alt="" loading="lazy" width="1200" height="800" />
+          <span class="domain-index">04</span>
+          <span class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+          <div class="domain-body">
+            <h3>AI &amp; Intelligent Systems</h3>
+            <p>Edge AI, computer vision, intelligent robotics and autonomous decision-making on hardware.</p>
+            <span class="domain-link">Enter domain <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a class="domain-card" href="/domains/healthcare">
+          <img src="assets/domains/healthcare.jpg" alt="" loading="lazy" width="1200" height="800" />
+          <span class="domain-index">05</span>
+          <span class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12h3l2-4 3 9 2.4-6 1.6 3h4"/><circle cx="12" cy="12" r="9" opacity=".35"/></svg></span>
+          <div class="domain-body">
+            <h3>Healthcare Technologies</h3>
+            <p>Medical electronics, wearable monitoring, diagnostics and assistive devices that improve lives.</p>
+            <span class="domain-link">Enter domain <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a class="domain-card" href="/domains/innovation">
+          <img src="assets/domains/innovation.jpg" alt="" loading="lazy" width="1200" height="800" />
+          <span class="domain-index">06</span>
+          <span class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l1.9 4.6L18.5 9l-3.4 3.5.6 5-4.7-2.4L6.3 17.5l.6-5L3.5 9l4.6-1.4L12 3z"/></svg></span>
+          <div class="domain-body">
+            <h3>Open Innovation</h3>
+            <p>Bold hardware ideas beyond the predefined tracks &mdash; sustainability, smart cities, future tech.</p>
+            <span class="domain-link">Enter domain <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="domain-hud" aria-hidden="true">
+        <p class="domain-hud-count"><b id="domainHudIndex">01</b><span>/ 06</span></p>
+        <div class="domain-hud-rail"><span id="domainHudFill"></span></div>
+        <p class="domain-hud-name" id="domainHudName">Communication Technologies</p>
+        <div class="domain-hud-dots" id="domainHudDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TIMELINE ===================== -->
+  <section class="section timeline" id="timeline">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker reveal"><span>03</span> The 36 hours</p>
+        <h2 class="section-title reveal">Hour by <span class="hl">hour</span></h2>
+        <p class="section-sub reveal">Clocks start at H+00 on 15 March. Food, mentors and deadlines run on this schedule &mdash; no extensions.</p>
+      </header>
+
+      <div class="tl" id="tl">
+        <div class="tl-rail" aria-hidden="true"><span class="tl-progress" id="tlProgress"></span></div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+00</span>
+            <h3>Check-in &amp; Bench Setup</h3>
+            <p>ID verification, kit sign-out, table assignment. Soldering irons hot by the hour.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+01</span>
+            <h3>Opening Ceremony &amp; Theme Drop</h3>
+            <p>Rules, judging rubric, and the theme reveal. Teams finalise their build plans.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+02</span>
+            <h3>Hacking Commences</h3>
+            <p>Clocks begin. Repos created, benches powered, first commit logged.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+06</span>
+            <h3>Mentor Round I &mdash; Architecture</h3>
+            <p>Mentors sanity-check your stack, power budget and pin map before you sink six hours into it.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+12</span>
+            <h3>Hardware Lab Deep Dive</h3>
+            <p>Scope sessions on FPGA, sensors and power. Soldering and rework stations open all night.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+18</span>
+            <h3>Midnight Fuel &amp; Mini-Games</h3>
+            <p>Food drop, a soldering speedrun and a typing race to keep the room awake.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+24</span>
+            <h3>Midway Pitch Check</h3>
+            <p>Sixty seconds per team. If it cannot be explained now, it will not demo later.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+30</span>
+            <h3>Code Freeze Countdown</h3>
+            <p>Six hours left. Judges brief teams on demo format, time limits and bench teardown.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+34</span>
+            <h3>Submissions Close</h3>
+            <p>Repos locked, demo videos uploaded. Late pushes are not considered.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-card">
+            <span class="tl-hour">H+36</span>
+            <h3>Demo Day &amp; Awards</h3>
+            <p>Live demos to the judging panel on 17 March, then the prize pool is handed out on stage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRIZES ===================== -->
+  <section class="section prizes section--full" id="prizes">
+    <div class="section-bg prizes-bg" data-parallax="0.14" aria-hidden="true"></div>
+    <div class="scene-host" id="prizesScene" data-scene="prizes" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker reveal"><span>04</span> Prizes &amp; rewards</p>
+        <h2 class="section-title reveal">Win more than <span class="hl">just glory.</span></h2>
+        <p class="section-sub reveal">
+          Compete with the brightest innovators from across India and take home cash prizes,
+          exclusive rewards, recognition and opportunities.
+        </p>
+      </header>
+
+      <div class="prize-pool reveal">
+        <strong>&#8377;1,00,000+</strong>
+        <span>Total prize pool</span>
+      </div>
+
+      <div class="prize-grid">
+        <article class="prize-card reveal" style="--d: 0ms">
+          <span class="prize-rank">Award 01</span>
+          <h3>Best Hardware Model</h3>
+          <p>The overall best hardware prototype will receive <span>exciting prizes.</span></p>
+          <p class="prize-note">Judged across all six domains &middot; live demo</p>
+        </article>
+
+        <article class="prize-card reveal" style="--d: 120ms">
+          <span class="prize-rank">Award 02</span>
+          <h3>Best in Each Domain</h3>
+          <p>The best project in every domain will receive <span>exciting cash prizes.</span></p>
+          <p class="prize-note">Six winning teams &middot; one per domain</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section faq" id="faq">
+    <div class="wrap faq-wrap">
+      <header class="section-head faq-head">
+        <p class="kicker reveal"><span>05</span> FAQ</p>
+        <h2 class="section-title reveal">Before you <span class="hl">ask</span></h2>
+        <p class="section-sub reveal">Everything about registering, shortlisting and the 36 hours on the floor.</p>
+      </header>
+
+      <div class="faq-list" data-stagger>
+        <details class="faq-item reveal">
+          <summary>Who can participate?</summary>
+          <p>Any student enrolled in an undergraduate or postgraduate programme, from any college in India. Teams of two to four; all members must be enrolled students.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Does it cost anything to register?</summary>
+          <p>No. Registering a team is completely free, and every member of a shortlisted team receives their event details by email.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>How does shortlisting work?</summary>
+          <p>Registrations open 28 January 2027. A hundred teams are shortlisted for the offline hackathon on 15&ndash;17 March 2027, and every team is informed by email.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do I need to bring hardware?</summary>
+          <p>Laptops, chargers and extension cords are on you. Dev boards, sensors, soldering stations and tools are provided at the bench, and extras can be signed out.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can I work on a pre-built project?</summary>
+          <p>You can bring frameworks and libraries, but the prototype itself must be built during the 36 hours. Judges check commit history and build logs.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do I have to stay the whole 36 hours?</summary>
+          <p>You need to be present for the theme drop, the midway check and Demo Day. Overnight sleep is allowed but not encouraged, and the venue never closes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REGISTER ===================== -->
+  <section class="section register" id="register">
+    <div class="wrap">
+      <header class="section-head reg-head">
+        <p class="kicker reveal"><span>06</span> Registration</p>
+        <h2 class="section-title reveal">Lock in your <span class="hl">team</span></h2>
+        <p class="section-sub reveal">
+          Free to register. Opens 28 January 2027 &mdash; every member listed below gets a
+          confirmation email the moment your team is submitted.
+        </p>
+      </header>
+
+      <form class="reg-form" id="regForm" novalidate>
+        <div class="form-block">
+          <p class="form-block-title"><span>01</span> Team</p>
+          <div class="form-grid">
+            <label class="field">
+              <span>Team name</span>
+              <input type="text" name="teamName" required maxlength="80" placeholder="e.g. Null Pointer" autocomplete="organization" />
+            </label>
+            <label class="field">
+              <span>Institution</span>
+              <input type="text" name="institution" required maxlength="120" placeholder="College / university name" />
+            </label>
+            <label class="field">
+              <span>City</span>
+              <input type="text" name="city" required maxlength="60" placeholder="Bengaluru" />
+            </label>
+            <label class="field">
+              <span>Team size</span>
+              <select name="teamSize" id="teamSize">
+                <option value="2">2 members</option>
+                <option value="3">3 members</option>
+                <option value="4">4 members</option>
+              </select>
+            </label>
+            <label class="field field-wide">
+              <span>Preferred domain</span>
+              <select name="track" id="trackSelect">
+                <option value="AI &amp; Intelligent Systems">AI &amp; Intelligent Systems</option>
+                <option value="VLSI &amp; Hardware Systems">VLSI &amp; Hardware Systems</option>
+                <option value="Defence &amp; Aerospace">Defence &amp; Aerospace</option>
+                <option value="Healthcare Technologies">Healthcare Technologies</option>
+                <option value="Communication Technologies">Communication Technologies</option>
+                <option value="Open Innovation">Open Innovation</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <p class="form-block-title"><span>02</span> Team leader</p>
+          <div class="form-grid">
+            <label class="field">
+              <span>Full name</span>
+              <input type="text" name="leaderName" required maxlength="80" placeholder="Your name" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="leaderEmail" required maxlength="120" placeholder="you@college.edu" autocomplete="email" />
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" name="leaderPhone" required maxlength="20" placeholder="+91 98765 43210" autocomplete="tel" />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <p class="form-block-title"><span>03</span> Team members</p>
+          <p class="form-hint">Every member gets their own confirmation email, so use the address they actually check.</p>
+          <div class="member-rows" id="memberRows"></div>
+        </div>
+
+        <!-- spam trap: real people never fill this in -->
+        <div class="hp-field" aria-hidden="true">
+          <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="consent" id="consent" required />
+          <span>All team members are currently enrolled students and agree to receive event emails from ECHELON'27.</span>
+        </label>
+
+        <div class="form-submit">
+          <button class="btn btn-primary btn-lg" type="submit" id="submitBtn">Submit registration</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="footer-brand" href="#top">
+      <img src="assets/logo-original.png" alt="ECHELON emblem" width="34" height="27" />
+      <img class="footer-wordmark" src="assets/echelon-name.png" alt="ECHELON" width="709" height="111" />
+    </a>
+    <p class="footer-note">15&ndash;17 March 2027 &middot; Dr. Ambedkar Institute of Technology, Bengaluru</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#domains">Domains</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#register">Register</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script type="module" src="three-effects.js"></script>
+</body>
+</html>

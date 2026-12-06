@@ -1,0 +1,17 @@
+# registrant personal data — never publish this
+server/data/
+*.log
+
+# secrets — keep .env.example committed
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+
+# dependencies / editor noise
+node_modules/
+.DS_Store
+
+# reference material / app metadata
+files/

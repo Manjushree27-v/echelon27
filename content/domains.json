@@ -1,0 +1,313 @@
+[
+  {
+    "slug": "communication",
+    "index": "01",
+    "title": "Communication Technologies",
+    "short": "Communication Tech",
+    "tagline": "Connecting devices, satellites, people and intelligent systems through next-generation communication technologies.",
+    "image": "assets/domains/communication.jpg",
+    "overview": [
+      "Communication Engineering focuses on developing the next generation of reliable, secure, and intelligent communication systems that connect people, devices, industries, and critical infrastructure. Participants are invited to design innovative solutions in wireless communication, optical networks, satellite systems, RF technologies, embedded communication, and future communication architectures that address real-world challenges.",
+      "Whether it's enabling ultra-fast connectivity, improving communication reliability, or building intelligent communication hardware, this domain encourages solutions that shape the future of global connectivity."
+    ],
+    "focus": [
+      "Internet of Things (IoT) Communication",
+      "Embedded Communication Systems",
+      "Signal Processing",
+      "Communication Network Security",
+      "Low-Power Communication Technologies",
+      "Software Defined Radio (SDR)",
+      "Optical Fiber Communication",
+      "Photonics & Optical Systems",
+      "Antenna Design & Optimization"
+    ],
+    "tech": [
+      "ESP32 / STM32",
+      "Raspberry Pi",
+      "LoRa",
+      "ZigBee",
+      "Wi-Fi",
+      "Bluetooth Low Energy (BLE)",
+      "SDR Platforms",
+      "MATLAB",
+      "GNU Radio",
+      "RF Modules",
+      "Fiber Optics",
+      "AI & Machine Learning",
+      "Embedded Systems"
+    ],
+    "vision": [
+      "To inspire the development of next-generation communication technologies that enable seamless, secure, and intelligent connectivity across industries, communities, and critical infrastructure.",
+      "This domain aims to empower participants to design innovative communication solutions that advance wireless networks, optical communication, satellite systems, IoT connectivity and emerging communication paradigms, contributing to a smarter, more connected and technologically advanced future."
+    ],
+    "cta": {
+      "title": "Ready to build the future of connectivity?",
+      "text": "Transform your communication idea into a real-world prototype and compete with the brightest hardware innovators from across India."
+    }
+  },
+  {
+    "slug": "vlsi",
+    "index": "02",
+    "title": "VLSI & Hardware Systems",
+    "short": "VLSI & Hardware",
+    "tagline": "Designing the future of semiconductor technology, integrated circuits, embedded hardware and intelligent electronic systems.",
+    "image": "assets/domains/vlsi.jpg",
+    "overview": [
+      "VLSI & Hardware Systems is dedicated to advancing the future of semiconductor technology, integrated circuit design, embedded hardware, and intelligent electronic systems. This domain challenges participants to develop innovative hardware solutions that enhance performance, efficiency, reliability, and scalability across modern electronic applications.",
+      "From custom chip architectures and FPGA-based systems to PCB design, embedded controllers, and hardware acceleration, participants are encouraged to solve real-world engineering problems through cutting-edge hardware innovation. As the global demand for semiconductor technologies continues to grow, this domain provides a platform to showcase next-generation electronic system design and engineering excellence."
+    ],
+    "focus": [
+      "FPGA-Based System Design",
+      "ASIC Design & Verification",
+      "Embedded Hardware Development",
+      "PCB Design & High-Speed Layout",
+      "Semiconductor Device Application",
+      "System-on-Chip (SoC) Architecture",
+      "Hardware Security",
+      "Hardware Acceleration",
+      "Low-Power Electronic Systems",
+      "Electronic Design Automation (EDA)",
+      "Sensor Interface Design",
+      "Very Large Scale Integration (VLSI)",
+      "Digital & Analog IC Design",
+      "Edge Hardware Platforms"
+    ],
+    "tech": [
+      "FPGA Development Boards",
+      "Xilinx Vivado",
+      "Verilog HDL",
+      "VHDL",
+      "SystemVerilog",
+      "Synopsys Tools",
+      "KiCad",
+      "Altium Designer",
+      "STM32",
+      "ESP32",
+      "Raspberry Pi",
+      "ARM Cortex Microcontrollers",
+      "MATLAB / Simulink",
+      "LTSpice / PSpice",
+      "Hardware Simulation Platforms"
+    ],
+    "vision": [
+      "Drive the future of semiconductor and electronic hardware innovation by encouraging participants to design scalable, efficient, and intelligent hardware systems that address real-world industrial, healthcare, communication, aerospace, and consumer technology challenges."
+    ],
+    "cta": {
+      "title": "Ready to build the next chip?",
+      "text": "Transform your hardware innovation into a real-world prototype and compete with the brightest hardware innovators from across India."
+    }
+  },
+  {
+    "slug": "defence",
+    "index": "03",
+    "title": "Defence & Aerospace",
+    "short": "Defence & Aerospace",
+    "tagline": "Engineering intelligent defence systems, autonomous platforms, and next-generation aerospace technologies.",
+    "image": "assets/domains/defence.jpg",
+    "overview": [
+      "The Defence & Aerospace domain focuses on developing advanced technologies that enhance national security, autonomous operations, space exploration, and mission-critical systems. Participants are encouraged to design innovative solutions that address real-world challenges in defence, aviation, surveillance, navigation, secure communication, and intelligent autonomous platforms.",
+      "This domain provides an opportunity to explore cutting-edge engineering in unmanned systems, defence electronics, robotics, and AI-driven decision-making. Solutions should emphasize reliability, efficiency, safety, and technological innovation while addressing practical challenges in defence and aerospace applications."
+    ],
+    "focus": [
+      "Unmanned Aerial Vehicles (UAVs)",
+      "Autonomous Ground & Marine Systems",
+      "Defence Electronics",
+      "Secure Military Communication",
+      "Navigation, Guidance & Control Systems",
+      "Radar & Surveillance Systems",
+      "Remote Sensing",
+      "Mission Planning & Decision Support Systems",
+      "Autonomous Robotics",
+      "AI for Defence Applications",
+      "Electronic Warfare Technologies",
+      "Disaster Response & Emergency Operations"
+    ],
+    "tech": [
+      "Pixhawk Flight Controller",
+      "ROS (Robot Operating System)",
+      "NVIDIA Jetson",
+      "Raspberry Pi",
+      "STM32",
+      "ESP32",
+      "Arduino UNO",
+      "GPS & GNSS Modules",
+      "LiDAR",
+      "Computer Vision",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Embedded Systems",
+      "Wireless Communication",
+      "LoRa",
+      "Sensor Fusion",
+      "Drone Simulation Platforms"
+    ],
+    "vision": [
+      "Empower the next generation of engineers to develop intelligent, autonomous, and mission-critical technologies that contribute to defence capabilities, aerospace innovation, disaster management, and national technological advancement through interdisciplinary engineering solutions."
+    ],
+    "cta": {
+      "title": "Ready to engineer the future of defence?",
+      "text": "Build autonomous, intelligent and mission-critical defence technologies that can shape the future of aerospace and national security."
+    }
+  },
+  {
+    "slug": "ai",
+    "index": "04",
+    "title": "AI & Intelligent Systems",
+    "short": "AI & Intelligent Systems",
+    "tagline": "Building intelligent systems powered by artificial intelligence, machine learning and autonomous decision making.",
+    "image": "assets/domains/ai.jpg",
+    "overview": [
+      "The AI & Intelligent Systems domain focuses on developing smart, autonomous, and data-driven solutions that address complex real-world challenges across industries. Participants are encouraged to leverage Artificial Intelligence (AI), Machine Learning (ML), Computer Vision, Edge AI, and Intelligent Automation to build systems capable of learning, reasoning, decision-making, and adapting to dynamic environments.",
+      "This domain welcomes innovative solutions that combine AI with electronics, embedded systems, robotics, healthcare, communication, smart infrastructure, and industrial automation. The objective is to transform conventional systems into intelligent, efficient, and autonomous technologies that improve productivity, sustainability, and quality of life."
+    ],
+    "focus": [
+      "Artificial Intelligence (AI)",
+      "Machine Learning (ML)",
+      "Deep Learning",
+      "Edge AI & TinyML",
+      "Computer Vision",
+      "Natural Language Processing (NLP)",
+      "Intelligent Robotics",
+      "Predictive Analytics",
+      "Intelligent Decision Support Systems",
+      "Smart Automation",
+      "AI for Embedded Systems",
+      "AI in Communication Networks",
+      "Reinforcement Learning",
+      "Explainable AI (XAI)",
+      "AI for Sustainable Development"
+    ],
+    "tech": [
+      "Python",
+      "TensorFlow",
+      "PyTorch",
+      "OpenCV",
+      "Scikit-learn",
+      "YOLO",
+      "NVIDIA Jetson",
+      "Raspberry Pi",
+      "ESP32",
+      "STM32",
+      "TensorFlow Lite",
+      "Edge Impulse",
+      "Arduino UNO",
+      "ROS (Robot Operating System)",
+      "Jupyter Notebook"
+    ],
+    "vision": [
+      "To inspire the development of intelligent technologies that seamlessly integrate AI with engineering systems, enabling innovative solutions for healthcare, communication, manufacturing, transportation, smart cities, and beyond. This domain aims to empower participants to shape the future through responsible, efficient, and impactful artificial intelligence."
+    ],
+    "cta": {
+      "title": "Ready to build the future of AI?",
+      "text": "Transform your intelligent idea into a real-world prototype and compete with India's brightest AI innovators."
+    }
+  },
+  {
+    "slug": "healthcare",
+    "index": "05",
+    "title": "Healthcare Technologies",
+    "short": "Healthcare Tech",
+    "tagline": "Engineering innovative healthcare technologies that improve lives, patient care and medical systems.",
+    "image": "assets/domains/healthcare.jpg",
+    "overview": [
+      "The Healthcare Technologies domain focuses on developing innovative engineering solutions that improve healthcare delivery, patient safety, disease prevention, and overall quality of life. Participants are encouraged to integrate electronics, embedded systems, artificial intelligence, IoT, communication technologies, biomedical engineering, and data analytics to address real-world healthcare challenges.",
+      "This domain aims to inspire the development of accessible, affordable, and intelligent healthcare systems that support clinicians, patients, caregivers, and public health organizations. Solutions should prioritize innovation, reliability, scalability, and societal impact while addressing current and future healthcare needs."
+    ],
+    "focus": [
+      "Medical Electronics",
+      "Biomedical Instrumentation",
+      "Wearable Health Monitoring Systems",
+      "Internet of Medical Things (IoMT)",
+      "Remote Patient Monitoring",
+      "Smart Diagnostic Systems",
+      "Artificial Intelligence in Healthcare",
+      "Medical Imaging & Image Analysis",
+      "Digital Health & Telemedicine",
+      "Rehabilitation & Assistive Technologies",
+      "Healthcare Robotics",
+      "Smart Prosthetics & Orthotics",
+      "Healthcare Data Analytics",
+      "Emergency Response Systems",
+      "Preventive Healthcare Technologies"
+    ],
+    "tech": [
+      "ESP32",
+      "STM32",
+      "Arduino UNO",
+      "Raspberry Pi",
+      "IoT Platforms",
+      "Bluetooth Low Energy (BLE)",
+      "Wi-Fi",
+      "Python",
+      "TensorFlow",
+      "PyTorch",
+      "OpenCV",
+      "Embedded Systems",
+      "Biomedical Sensors",
+      "Cloud Computing",
+      "Mobile Application Development"
+    ],
+    "vision": [
+      "To empower innovators to create intelligent, affordable, and technology-driven healthcare solutions that improve patient outcomes, strengthen healthcare systems, and contribute to a healthier and more sustainable future through engineering excellence and interdisciplinary collaboration."
+    ],
+    "cta": {
+      "title": "Ready to revolutionize healthcare?",
+      "text": "Build technologies that save lives, improve healthcare accessibility, and shape the future of modern medicine."
+    }
+  },
+  {
+    "slug": "innovation",
+    "index": "06",
+    "title": "Open Innovation",
+    "short": "Open Innovation",
+    "tagline": "Where bold ideas become breakthrough engineering solutions beyond traditional boundaries.",
+    "image": "assets/domains/innovation.jpg",
+    "overview": [
+      "The Open Innovation domain is designed for visionary thinkers, creators, and problem-solvers who aspire to develop breakthrough technologies beyond conventional engineering boundaries. This domain provides complete freedom for participants to identify real-world challenges and propose innovative, impactful, and scalable solutions that may not fit within the predefined competition domains.",
+      "Participants are encouraged to explore emerging technologies, interdisciplinary engineering, sustainability, entrepreneurship, social impact, and futuristic concepts. Whether addressing local community problems or global challenges, the focus should be on originality, feasibility, technical excellence, and meaningful societal impact.",
+      "This domain welcomes disruptive ideas that have the potential to transform industries, improve lives, and shape the future through engineering innovation."
+    ],
+    "focus": [
+      "Sustainable Engineering Solutions",
+      "Smart Cities & Urban Innovation",
+      "Climate & Environmental Technologies",
+      "Smart Agriculture",
+      "Water Resource Management",
+      "Renewable Energy & Green Technologies",
+      "Disaster Management & Public Safety",
+      "Education Technologies (EdTech)",
+      "FinTech & Digital Inclusion",
+      "Smart Manufacturing",
+      "Circular Economy Solutions",
+      "Human-Centered Design",
+      "Entrepreneurship & Product Innovation",
+      "Emerging & Future Technologies",
+      "Interdisciplinary Engineering Projects"
+    ],
+    "tech": [
+      "Artificial Intelligence & Machine Learning",
+      "Internet of Things (IoT)",
+      "Embedded Systems",
+      "Robotics & Automation",
+      "Cloud Computing",
+      "Edge Computing",
+      "Blockchain",
+      "Mobile & Web Technologies",
+      "Data Analytics",
+      "Computer Vision",
+      "Renewable Energy Technologies",
+      "Additive Manufacturing (3D Printing)",
+      "Digital Twins",
+      "AR/VR & Mixed Reality",
+      "Open-Source Hardware & Software"
+    ],
+    "vision": [
+      "To foster a culture of creativity, collaboration, and engineering excellence by empowering participants to transform bold ideas into impactful solutions for society, industry, and the future. The Open Innovation domain serves as a platform where imagination meets technology, enabling innovators to address challenges beyond traditional boundaries and create meaningful change through interdisciplinary innovation."
+    ],
+    "note": "Projects submitted under the Open Innovation domain should demonstrate a clear engineering foundation, technological innovation, practical feasibility, and measurable real-world impact. Pure business ideas or non-technical concepts without significant engineering implementation are not eligible.",
+    "cta": {
+      "title": "Ready to innovate without limits?",
+      "text": "Have an idea that doesn't fit into a single category? Bring it to life and compete with India's brightest innovators."
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "name": "echelon-27",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ECHELON'27 — national level 36-hour hardware hackathon site with registration backend, SQLite storage and automatic Excel export.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "export": "node tools/export-excel.js",
+    "check": "node --check server/server.js && node --check main.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

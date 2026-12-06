@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>ECHELON'27 · Admin</title>
+<style>
+  :root {
+    --deep-black: #050608;
+    --midnight: #0a1a2f;
+    --tech-blue: #0f4c75;
+    --cyan: #00c8ff;
+    --neon: #4dd8ff;
+    --silver: #d9dde3;
+    --gold: #c9a24a;
+    --text: #c3cedd;
+    --text-dim: #8798ac;
+    --line: rgba(77, 216, 255, 0.16);
+    --line-strong: rgba(0, 200, 255, 0.42);
+    --panel: rgba(10, 26, 47, 0.72);
+    --font-display: "Orbitron", "Arial Black", sans-serif;
+    --font-body: "Rajdhani", "Segoe UI", sans-serif;
+    --font-mono: "Chakra Petch", ui-monospace, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(15, 76, 117, 0.55), transparent 55%),
+      radial-gradient(circle at 90% 0%, rgba(0, 200, 255, 0.12), transparent 45%),
+      var(--deep-black);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--cyan); }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 22px 64px; }
+
+  /* ---------- gate ---------- */
+  .gate {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .gate[hidden] { display: none; }
+
+  .gate-card {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--cyan);
+    background: var(--panel);
+    padding: 34px 30px;
+    box-shadow: 0 0 60px rgba(0, 200, 255, 0.12);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin: 10px 0 6px;
+    text-transform: uppercase;
+  }
+
+  .sub { color: var(--text-dim); font-size: 14px; margin-bottom: 22px; }
+
+  label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+
+  input[type="password"], input[type="text"], input[type="search"], select {
+    width: 100%;
+    background: rgba(5, 6, 8, 0.7);
+    border: 1px solid var(--line);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 11px 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus { border-color: var(--cyan); }
+  select { cursor: pointer; }
+  select option { background: #08182c; }
+
+  button {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(120deg, rgba(0, 200, 255, 0.18), rgba(0, 200, 255, 0.04));
+    color: var(--neon);
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  button:hover:not(:disabled) { background: rgba(0, 200, 255, 0.24); color: #fff; border-color: var(--cyan); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.ghost { background: transparent; color: var(--text-dim); border-color: var(--line); }
+  button.ghost:hover:not(:disabled) { color: var(--silver); border-color: var(--line-strong); background: transparent; }
+  button.wide { width: 100%; margin-top: 18px; }
+
+  .msg { font-size: 14px; margin-top: 14px; min-height: 20px; }
+  .msg.error { color: #ff8f8f; }
+  .msg.ok { color: var(--neon); }
+
+  /* ---------- dashboard ---------- */
+  .top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .top .title { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.08em; color: #fff; text-transform: uppercase; }
+  .top .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 22px 0; }
+
+  .stat {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 16px 18px;
+    position: relative;
+  }
+  .stat::before {
+    content: "";
+    position: absolute; left: 0; top: 0; width: 2px; height: 100%;
+    background: var(--cyan); opacity: 0.65;
+  }
+  .stat .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-dim); }
+  .stat .v { font-family: var(--font-display); font-size: 28px; color: #fff; line-height: 1.25; margin-top: 4px; }
+  .stat .n { font-size: 13px; color: var(--text-dim); }
+
+  .tracks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  .chip {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+    border: 1px solid var(--line); padding: 5px 10px; color: var(--silver);
+  }
+  .chip b { color: var(--cyan); font-weight: 600; }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .toolbar .grow { flex: 1 1 240px; }
+  .toolbar select { width: auto; min-width: 190px; }
+  .count { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+
+  .table-wrap { border: 1px solid var(--line); background: rgba(8, 24, 44, 0.72); overflow-x: auto; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 900px; }
+
+  thead th {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cyan); text-align: left; font-weight: 500;
+    padding: 12px 14px; border-bottom: 1px solid var(--line-strong);
+    background: rgba(15, 76, 117, 0.28); white-space: nowrap;
+  }
+
+  tbody td { padding: 12px 14px; border-bottom: 1px solid rgba(77, 216, 255, 0.08); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.data { cursor: pointer; transition: background 0.15s; }
+  tbody tr.data:hover { background: rgba(0, 200, 255, 0.06); }
+  tbody tr.open { background: rgba(0, 200, 255, 0.1); }
+
+  .team { color: #fff; font-weight: 600; }
+  .code { font-family: var(--font-mono); font-size: 12px; color: var(--gold); letter-spacing: 0.06em; }
+  .dim { color: var(--text-dim); font-size: 13px; }
+  .mono { font-family: var(--font-mono); font-size: 12.5px; }
+
+  .pill {
+    display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 3px 8px; border: 1px solid var(--line); color: var(--text-dim); white-space: nowrap;
+  }
+  .pill.synced { color: #7dffc4; border-color: rgba(125, 255, 196, 0.45); }
+  .pill.failed { color: #ff9a9a; border-color: rgba(255, 154, 154, 0.45); }
+  .pill.pending { color: var(--gold); border-color: rgba(201, 162, 74, 0.45); }
+
+  .detail-row td { background: rgba(5, 6, 8, 0.55); padding: 0; border-bottom: 1px solid var(--line); }
+  .detail {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px; padding: 18px 20px;
+  }
+  .detail h4 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 8px; }
+  .detail p { font-size: 14px; }
+  .detail ul { list-style: none; font-size: 14px; }
+  .detail li { padding: 4px 0; border-bottom: 1px dashed rgba(77, 216, 255, 0.12); }
+  .detail li:last-child { border-bottom: none; }
+
+  .pager { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 14px; }
+  .empty { padding: 40px 20px; text-align: center; color: var(--text-dim); }
+
+  .foot { margin-top: 26px; font-size: 12.5px; color: var(--text-dim); }
+  .foot a { color: var(--text-dim); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 48px; }
+    .top .title { font-size: 20px; }
+    .stat .v { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ---------- key gate ---------- -->
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <span class="eyebrow">Restricted</span>
+    <h1>Admin Access</h1>
+    <p class="sub">Enter the admin key to see registrations and download the spreadsheet.</p>
+    <label for="key">Admin key</label>
+    <input type="password" id="key" name="key" placeholder="••••••••••••" required />
+    <button class="wide" type="submit" id="gateBtn">Unlock</button>
+    <p class="msg" id="gateMsg" role="status"></p>
+  </form>
+</div>
+
+<!-- ---------- dashboard ---------- -->
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <div>
+      <span class="eyebrow">ECHELON'27 · Registration control</span>
+      <div class="title">Admin</div>
+    </div>
+    <div class="actions">
+      <button id="refreshBtn" class="ghost" type="button">Refresh</button>
+      <button id="xlsxBtn" type="button">Download Excel</button>
+      <button id="csvBtn" class="ghost" type="button">CSV</button>
+      <button id="lockBtn" class="ghost" type="button">Lock</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div class="tracks" id="tracks"></div>
+
+  <div class="toolbar">
+    <div class="grow">
+      <input type="search" id="search" placeholder="Search team, leader, email, institution, code…" />
+    </div>
+    <select id="trackFilter"><option value="">All tracks</option></select>
+    <select id="syncFilter">
+      <option value="">Any sync status</option>
+      <option value="synced">Synced</option>
+      <option value="pending">Pending</option>
+      <option value="failed">Failed</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Team</th>
+          <th>Institution</th>
+          <th>Track</th>
+          <th>Size</th>
+          <th>Leader</th>
+          <th>Sync</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No registrations match this view.</div>
+  </div>
+
+  <div class="pager">
+    <button id="prevBtn" class="ghost" type="button">Prev</button>
+    <span class="count" id="pageInfo"></span>
+    <button id="nextBtn" class="ghost" type="button">Next</button>
+  </div>
+
+  <p class="msg" id="appMsg" role="status"></p>
+
+  <p class="foot">
+    Data comes straight from the database. The Excel file is rebuilt from the same rows, so the two never disagree.
+  </p>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const API = '/api/admin';
+  const KEY_STORE = 'echelon_admin_key';
+  const PAGE_SIZE = 25;
+
+  let key = '';
+  let all = [];
+  let view = [];
+  let page = 0;
+  let openId = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  const gate = $('gate');
+  const app = $('app');
+  const gateMsg = $('gateMsg');
+  const appMsg = $('appMsg');
+
+  const esc = (value) =>
+    String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+
+  const fmtDate = (iso) => {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleString(undefined, {
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    });
+  };
+
+  function setMsg(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  async function api(path, options = {}) {
+    const res = await fetch(API + path, {
+      ...options,
+      headers: { 'x-admin-key': key, ...(options.headers || {}) },
+      cache: 'no-store',
+    });
+    if (res.status === 401) throw Object.assign(new Error('That key was not accepted.'), { code: 401 });
+    if (res.status === 503) throw Object.assign(new Error('The admin area is turned off on this server (no ADMIN_KEY set).'), { code: 503 });
+    if (!res.ok) {
+      let detail = 'Request failed (' + res.status + ')';
+      try { detail = (await res.json()).error || detail; } catch { /* ignore */ }
+      throw new Error(detail);
+    }
+    return res;
+  }
+
+  function lock(message) {
+    key = '';
+    sessionStorage.removeItem(KEY_STORE);
+    app.hidden = true;
+    gate.hidden = false;
+    $('key').value = '';
+    setMsg(gateMsg, message || '', message ? 'error' : '');
+  }
+
+  async function load() {
+    const [statsRes, listRes] = await Promise.all([
+      api('/stats'),
+      api('/registrations?limit=1000'),
+    ]);
+    const stats = await statsRes.json();
+    const list = await listRes.json();
+
+    all = list.registrations || [];
+    renderStats(stats);
+    renderTracks(stats.byTrack || []);
+    renderTrackOptions(stats.byTrack || []);
+    applyFilters();
+  }
+
+  function renderStats(s) {
+    const sync = s.sync || {};
+    const cards = [
+      { k: 'Total teams', v: s.total ?? 0, n: s.latestAt ? 'Latest ' + fmtDate(s.latestAt) : 'No registrations yet' },
+      { k: 'Last 24 hours', v: s.last24h ?? 0, n: 'New since this time yesterday' },
+      { k: 'Sheet synced', v: sync.synced ?? 0, n: 'Rows in the Excel file' },
+      { k: 'Needs attention', v: (sync.pending ?? 0) + (sync.failed ?? 0), n: (sync.failed ?? 0) + ' failed, ' + (sync.pending ?? 0) + ' pending' },
+    ];
+    $('stats').innerHTML = cards.map((c) =>
+      '<div class="stat"><div class="k">' + esc(c.k) + '</div><div class="v">' + esc(c.v) + '</div><div class="n">' + esc(c.n) + '</div></div>'
+    ).join('');
+  }
+
+  function renderTracks(byTrack) {
+    $('tracks').innerHTML = byTrack.length
+      ? byTrack.map((t) => '<span class="chip">' + esc(t.track) + ' <b>' + esc(t.n) + '</b></span>').join('')
+      : '';
+  }
+
+  function renderTrackOptions(byTrack) {
+    const select = $('trackFilter');
+    const current = select.value;
+    select.innerHTML = '<option value="">All tracks</option>' +
+      byTrack.map((t) => '<option value="' + esc(t.track) + '">' + esc(t.track) + '</option>').join('');
+    select.value = current;
+  }
+
+  function applyFilters() {
+    const q = $('search').value.trim().toLowerCase();
+    const track = $('trackFilter').value;
+    const sync = $('syncFilter').value;
+
+    view = all.filter((r) => {
+      if (track && r.track !== track) return false;
+      if (sync && (r.sync?.status || 'pending') !== sync) return false;
+      if (!q) return true;
+      const haystack = [
+        r.teamName, r.institution, r.city, r.track, r.id, r.teamCode,
+        r.leader?.name, r.leader?.email, r.leader?.phone,
+        ...(r.members || []).flatMap((m) => [m.name, m.email, m.phone]),
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+
+    const maxPage = Math.max(0, Math.ceil(view.length / PAGE_SIZE) - 1);
+    if (page > maxPage) page = maxPage;
+    renderRows();
+  }
+
+  function renderRows() {
+    const start = page * PAGE_SIZE;
+    const slice = view.slice(start, start + PAGE_SIZE);
+    const tbody = $('rows');
+
+    tbody.innerHTML = slice.map((r) => {
+      const status = r.sync?.status || 'pending';
+      const open = r.id === openId;
+      const row = [
+        '<tr class="data' + (open ? ' open' : '') + '" data-id="' + esc(r.id) + '">',
+        '<td><div class="mono">' + esc(fmtDate(r.createdAt)) + '</div><div class="dim mono">' + esc(r.id) + '</div></td>',
+        '<td><div class="team">' + esc(r.teamName) + '</div><div class="code">' + esc(r.teamCode) + '</div></td>',
+        '<td>' + esc(r.institution) + '<div class="dim">' + esc(r.city) + '</div></td>',
+        '<td>' + esc(r.track) + '</td>',
+        '<td class="mono">' + esc(r.teamSize) + '</td>',
+        '<td>' + esc(r.leader?.name) + '<div class="dim">' + esc(r.leader?.email) + '</div></td>',
+        '<td><span class="pill ' + esc(status) + '">' + esc(status) + '</span></td>',
+        '</tr>',
+      ];
+
+      if (open) {
+        row.push('<tr class="detail-row"><td colspan="7">' + renderDetail(r) + '</td></tr>');
+      }
+      return row.join('');
+    }).join('');
+
+    $('empty').hidden = view.length !== 0;
+    $('count').textContent = view.length + ' of ' + all.length + ' teams';
+    $('pageInfo').textContent = view.length
+      ? 'Page ' + (page + 1) + ' / ' + (Math.max(0, Math.ceil(view.length / PAGE_SIZE) - 1) + 1)
+      : '';
+    $('prevBtn').disabled = page === 0;
+    $('nextBtn').disabled = start + PAGE_SIZE >= view.length;
+  }
+
+  function renderDetail(r) {
+    const members = (r.members || []);
+    const memberList = members.length
+      ? members.map((m) =>
+          '<li>' + esc(m.name) + ' · <span class="dim">' + esc(m.email) + (m.phone ? ' · ' + esc(m.phone) : '') + '</span></li>'
+        ).join('')
+      : '<li class="dim">No additional members.</li>';
+
+    const syncNote = r.sync?.error
+      ? '<p class="dim" style="margin-top:6px">Last error: ' + esc(r.sync.error) + '</p>'
+      : '';
+
+    return '<div class="detail">' +
+      '<div><h4>Leader</h4><p>' + esc(r.leader?.name) + '</p>' +
+        '<p class="dim">' + esc(r.leader?.email) + '</p><p class="dim">' + esc(r.leader?.phone) + '</p></div>' +
+      '<div><h4>Members</h4><ul>' + memberList + '</ul></div>' +
+      '<div><h4>Status</h4>' +
+        '<p><span class="pill ' + esc(r.sync?.status || 'pending') + '">' + esc(r.sync?.status || 'pending') + '</span></p>' +
+        '<p class="dim">Sync attempts: ' + esc(r.sync?.attempts ?? 0) + (r.sync?.syncedAt ? ' · ' + esc(fmtDate(r.sync.syncedAt)) : '') + '</p>' +
+        '<p class="dim">Email: ' + esc(r.email?.status || 'pending') + '</p>' + syncNote + '</div>' +
+      '<div><h4>Registration</h4>' +
+        '<p class="mono">' + esc(r.id) + '</p><p class="dim mono">' + esc(r.teamCode) + '</p>' +
+        '<p class="dim">Source: ' + esc(r.source || 'web') + ' · Consent: ' + (r.consent ? 'yes' : 'no') + '</p></div>' +
+      '</div>';
+  }
+
+  async function download(kind) {
+    const btn = kind === 'xlsx' ? $('xlsxBtn') : $('csvBtn');
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Preparing…';
+    setMsg(appMsg, '', '');
+    try {
+      const res = await api('/registrations?format=' + kind);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'echelon-registrations-' + new Date().toISOString().slice(0, 10) + '.' + kind;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setMsg(appMsg, 'Downloaded ' + all.length + ' registration' + (all.length === 1 ? '' : 's') + ' as .' + kind + '.', 'ok');
+    } catch (err) {
+      if (err.code === 401) return lock(err.message);
+      setMsg(appMsg, 'Could not prepare the file: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }
+
+  async function unlock(candidate) {
+    key = candidate;
+    setMsg(gateMsg, 'Checking…');
+    try {
+      await load();
+      sessionStorage.setItem(KEY_STORE, key);
+      gate.hidden = true;
+      app.hidden = false;
+      setMsg(gateMsg, '');
+      setMsg(appMsg, '', '');
+    } catch (err) {
+      if (err.code === 401 || err.code === 503) {
+        key = '';
+        setMsg(gateMsg, err.message, 'error');
+      } else {
+        setMsg(gateMsg, 'Could not reach the server: ' + err.message, 'error');
+      }
+    }
+  }
+
+  /* ---------- events ---------- */
+
+  $('gateForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const value = $('key').value.trim();
+    if (!value) return;
+    const btn = $('gateBtn');
+    btn.disabled = true;
+    unlock(value).finally(() => { btn.disabled = false; });
+  });
+
+  $('refreshBtn').addEventListener('click', async () => {
+    setMsg(appMsg, '', '');
+    try {
+      await load();
+      setMsg(appMsg, 'Updated.', 'ok');
+    } catch (err) {
+      if (err.code === 401) return lock(err.message);
+      setMsg(appMsg, 'Could not refresh: ' + err.message, 'error');
+    }
+  });
+
+  $('xlsxBtn').addEventListener('click', () => download('xlsx'));
+  $('csvBtn').addEventListener('click', () => download('csv'));
+  $('lockBtn').addEventListener('click', () => lock(''));
+
+  $('search').addEventListener('input', () => { page = 0; applyFilters(); });
+  $('trackFilter').addEventListener('change', () => { page = 0; applyFilters(); });
+  $('syncFilter').addEventListener('change', () => { page = 0; applyFilters(); });
+
+  $('prevBtn').addEventListener('click', () => { if (page > 0) { page -= 1; renderRows(); } });
+  $('nextBtn').addEventListener('click', () => { page += 1; renderRows(); });
+
+  $('rows').addEventListener('click', (e) => {
+    const tr = e.target.closest('tr.data');
+    if (!tr) return;
+    const id = tr.dataset.id;
+    openId = openId === id ? null : id;
+    renderRows();
+  });
+
+  /* ---------- resume a previously unlocked session ---------- */
+  const saved = sessionStorage.getItem(KEY_STORE);
+  if (saved) unlock(saved);
+})();
+</script>
+</body>
+</html>

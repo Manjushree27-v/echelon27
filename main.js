@@ -113,12 +113,16 @@
   const navLinks = $('#navLinks');
   const navToggle = $('#navToggle');
   const linkEls = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const sponsorsLink = document.querySelector('.nav-links a[href$="sponsors.html"]');
+  const sponsorsSection = sponsorsLink ? document.getElementById('sponsors') : null;
   const sections = linkEls
     .map((a) => document.querySelector(a.getAttribute('href')))
-    .filter(Boolean);
+    .concat(sponsorsSection ? [sponsorsSection] : [])
+    .filter(Boolean)
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
 
   /* Chapter rail — generated from the page's own sections (desktop only) */
-  const railIds = ['about', 'domains', 'timeline', 'prizes', 'faq', 'register'];
+  const railIds = ['about', 'domains', 'timeline', 'prizes', 'sponsors', 'faq', 'register'];
   const railLinks = [];
   let chapterRail = null;
   if (!isDomainPage) {
@@ -167,6 +171,7 @@
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
   const setActiveLink = () => {
+    if (document.body.dataset.page) return; // sub-pages use aria-current instead
     if (!sections.length) return;
     const y = window.scrollY + window.innerHeight * 0.3;
     let current = sections[0];
@@ -174,6 +179,7 @@
     linkEls.forEach((a) => {
       a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
     });
+    if (sponsorsLink) sponsorsLink.classList.toggle('active', !!(current && current.id === 'sponsors'));
     if (chapterRail) {
       chapterRail.classList.toggle('on', window.scrollY > window.innerHeight * 0.6);
       let currentRail = null;
@@ -346,8 +352,15 @@
       return;
     }
 
-    // Width of all cards + gutters, minus one viewport width.
-    domainTravel = Math.max(0, domainTrack.scrollWidth - domainViewport.clientWidth);
+    // Distance from the first card's left edge to the last card's centre,
+    // minus half the viewport, so the last card lands in the middle.
+    const prevTransform = domainTrack.style.transform;
+    domainTrack.style.transform = 'none';
+    const viewportLeft = domainViewport.getBoundingClientRect().left;
+    const viewportWidth = domainViewport.clientWidth;
+    const lastRect = domainCards[domainCards.length - 1].getBoundingClientRect();
+    domainTrack.style.transform = prevTransform;
+    domainTravel = Math.max(0, lastRect.left - viewportLeft + lastRect.width / 2 - viewportWidth / 2);
     domainSection.style.setProperty('--domains-travel', Math.round(domainTravel) + 'px');
     updateDomains();
   };

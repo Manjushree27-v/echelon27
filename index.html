@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ECHELON'27 — National Level 36-Hour Hardware Hackathon</title>
+<title>ECHELON'27 - National Level 36-Hour Hardware Hackathon</title>
 <meta name="description" content="ECHELON'27 is a national level 36-hour hardware hackathon — 15–17 March 2027 at Dr. Ambedkar Institute of Technology, Bengaluru. 100 teams shortlisted. Free to register." />
 <link rel="icon" href="assets/logo-original.png" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +35,6 @@
     </div>
     <p class="intro-status"><span id="introPct">0</span>% &nbsp;/&nbsp; <span id="introMsg">INITIALISING CORE</span></p>
   </div>
-  <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
 </div>
 
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
@@ -176,7 +175,8 @@
         <ul class="about-points" data-stagger>
           <li><span class="tick">&#9670;</span> <span><b>Team size 2&ndash;4.</b> Cross-college teams allowed, all members must be enrolled students.</span></li>
           <li><span class="tick">&#9670;</span> <span><b>Registrations are free.</b> Shortlisted teams are notified by email with their event details.</span></li>
-          <li><span class="tick">&#9670;</span> <span><b>100 teams, offline.</b> All six tracks judged in one venue over 36 hours.</span></li>
+          <li><span class="tick">&#9670;</span> <span><b>Shortlist fee &#8377;1000/-.</b> All shortlisted teams need to pay &#8377;1000/- after shortlisting.</span></li>
+          <li><span class="tick">&#9670;</span> <span><b>100 teams, offline.</b> All five tracks judged in one venue over 36 hours.</span></li>
           <li><span class="tick">&#9670;</span> <span><b>Build models.</b> Embedded systems, IoT, robotics, AI, VLSI and communication systems.</span></li>
         </ul>
       </div>
@@ -191,11 +191,11 @@
           <span class="stat-label">Teams shortlisted</span>
         </div>
         <div class="stat reveal" style="--d: 180ms">
-          <span class="stat-num" data-count="6">0</span>
+          <span class="stat-num" data-count="5">0</span>
           <span class="stat-label">Hacking domains</span>
         </div>
         <div class="stat reveal" style="--d: 270ms">
-          <span class="stat-num gold" data-count="1" data-prefix="&#8377;" data-suffix="L">0</span>
+          <span class="stat-num gold" data-count="1" data-prefix="&#8377;" data-suffix="L+">0</span>
           <span class="stat-label">Prize pool</span>
         </div>
       </div>
@@ -215,7 +215,7 @@
           <h2 class="section-title reveal">Choose your <span class="hl">battlefield.</span></h2>
         </div>
         <p class="section-sub reveal">
-          Six cutting-edge hardware domains. Every card opens its own dedicated page with the
+          Five cutting-edge hardware domains. Every card opens its own dedicated page with the
           focus areas, toolkit and vision for that track.
         </p>
       </div>
@@ -278,22 +278,11 @@
             <span class="domain-link">Enter domain <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
-
-        <a class="domain-card" href="/domains/innovation">
-          <img src="assets/domains/innovation.jpg" alt="" loading="lazy" width="1200" height="800" />
-          <span class="domain-index">06</span>
-          <span class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l1.9 4.6L18.5 9l-3.4 3.5.6 5-4.7-2.4L6.3 17.5l.6-5L3.5 9l4.6-1.4L12 3z"/></svg></span>
-          <div class="domain-body">
-            <h3>Open Innovation</h3>
-            <p>Bold hardware ideas beyond the predefined tracks &mdash; sustainability, smart cities, future tech.</p>
-            <span class="domain-link">Enter domain <span aria-hidden="true">&rarr;</span></span>
-          </div>
-        </a>
         </div>
       </div>
 
       <div class="domain-hud" aria-hidden="true">
-        <p class="domain-hud-count"><b id="domainHudIndex">01</b><span>/ 06</span></p>
+        <p class="domain-hud-count"><b id="domainHudIndex">01</b><span>/ 05</span></p>
         <div class="domain-hud-rail"><span id="domainHudFill"></span></div>
         <p class="domain-hud-name" id="domainHudName">Communication Technologies</p>
         <div class="domain-hud-dots" id="domainHudDots"></div>
@@ -424,22 +413,6 @@
         <strong>&#8377;1,00,000+</strong>
         <span>Total prize pool</span>
       </div>
-
-      <div class="prize-grid">
-        <article class="prize-card reveal" style="--d: 0ms">
-          <span class="prize-rank">Award 01</span>
-          <h3>Best Hardware Model</h3>
-          <p>The overall best hardware prototype will receive <span>exciting prizes.</span></p>
-          <p class="prize-note">Judged across all six domains &middot; live demo</p>
-        </article>
-
-        <article class="prize-card reveal" style="--d: 120ms">
-          <span class="prize-rank">Award 02</span>
-          <h3>Best in Each Domain</h3>
-          <p>The best project in every domain will receive <span>exciting cash prizes.</span></p>
-          <p class="prize-note">Six winning teams &middot; one per domain</p>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -525,7 +498,6 @@
                 <option value="Defence &amp; Aerospace">Defence &amp; Aerospace</option>
                 <option value="Healthcare Technologies">Healthcare Technologies</option>
                 <option value="Communication Technologies">Communication Technologies</option>
-                <option value="Open Innovation">Open Innovation</option>
               </select>
             </label>
           </div>

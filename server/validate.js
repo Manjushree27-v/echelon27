@@ -17,7 +17,6 @@ const TRACKS = new Set([
   'Defence & Aerospace',
   'AI & Intelligent Systems',
   'Healthcare Technologies',
-  'Open Innovation',
 ]);
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');

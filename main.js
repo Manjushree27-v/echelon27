@@ -17,7 +17,6 @@
   const fill = $('#introChargeFill');
   const pctEl = $('#introPct');
   const msgEl = $('#introMsg');
-  const skipBtn = $('#introSkip');
   let introDone = false;
 
   const jumpToHash = () => {
@@ -82,11 +81,6 @@
       };
       requestAnimationFrame(step);
 
-      skipBtn?.addEventListener('click', () => endIntro(false));
-      const skipKeys = ['Escape', 'Enter', ' '];
-      window.addEventListener('keydown', (e) => {
-        if (!introDone && skipKeys.includes(e.key)) endIntro(false);
-      });
       // safety net: never trap the user
       setTimeout(() => endIntro(false), 6000);
     }
@@ -529,7 +523,6 @@
     defence: 'Defence & Aerospace',
     healthcare: 'Healthcare Technologies',
     communication: 'Communication Technologies',
-    innovation: 'Open Innovation',
   };
 
   const params = new URLSearchParams(window.location.search);

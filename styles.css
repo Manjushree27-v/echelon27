@@ -162,14 +162,7 @@ ul, ol { list-style: none; }
   font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.28em;
   text-transform: uppercase; color: var(--text-dim); margin-top: 12px;
 }
-.intro-skip {
-  position: absolute; bottom: 30px; right: 30px;
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.26em;
-  text-transform: uppercase; color: var(--text-dim);
-  background: transparent; border: 1px solid var(--line); padding: 10px 16px;
-  cursor: pointer; transition: color 0.25s ease, border-color 0.25s ease;
-}
-.intro-skip:hover { color: var(--cyan); border-color: var(--line-strong); }
+
 .intro.leaving { animation: introOut 0.7s var(--ease) forwards; }
 @keyframes introOut { to { opacity: 0; transform: scale(1.06); } }
 
@@ -1002,7 +995,6 @@ ul, ol { list-style: none; }
   .tl-card { grid-template-columns: 1fr; row-gap: 4px; padding: 16px 18px; }
   .tl-hour { grid-row: auto; padding-top: 0; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .intro-skip { bottom: 18px; right: 18px; }
 }
 
 @media (max-width: 400px) {

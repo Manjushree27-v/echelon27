@@ -106,6 +106,39 @@
     loop();
   }
 
+  /* Custom cursor: dot + trailing ring */
+  const cursorDot = $('#cursorDot');
+  const cursorRing = $('#cursorRing');
+  if (
+    cursorDot && cursorRing &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced
+  ) {
+    document.documentElement.classList.add('has-custom-cursor');
+    let dx = window.innerWidth / 2, dy = window.innerHeight / 2;
+    let rx = dx, ry = dy, cursorSeen = false;
+    const hotSel = 'a, button, summary, .stat, .faq-item';
+    window.addEventListener('mousemove', (e) => {
+      dx = e.clientX; dy = e.clientY;
+      if (!cursorSeen) {
+        cursorSeen = true; rx = dx; ry = dy;
+        cursorDot.classList.add('on'); cursorRing.classList.add('on');
+      }
+      const hot = !!(e.target instanceof Element && e.target.closest(hotSel));
+      cursorRing.classList.toggle('hot', hot);
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => {
+      cursorSeen = false;
+      cursorDot.classList.remove('on'); cursorRing.classList.remove('on');
+    });
+    const cursorLoop = () => {
+      cursorDot.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      rx += (dx - rx) * 0.18; ry += (dy - ry) * 0.18;
+      cursorRing.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      requestAnimationFrame(cursorLoop);
+    };
+    cursorLoop();
+  }
+
   /* ============================================================
      3. NAV
      ============================================================ */
